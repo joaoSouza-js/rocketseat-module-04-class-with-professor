@@ -39,7 +39,7 @@ export class DeleteQuestionUseCase {
             throw new ResourceNotFoundError("Question", questionId.toString());
         }
 
-        if (question.canBeDeletedByAuthor(authorId) === false) {
+        if (question.canBeManagedByAuthor(authorId) === false) {
             throw new UnauthorizedActionError("Question", questionId.toString());
         }
 

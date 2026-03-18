@@ -6,6 +6,16 @@ import type { Question } from "@/domain/forum/enterprise/entities/question";
 import type { SlugValueObject } from "@/domain/forum/enterprise/value-object/slug-value-object";
 
 export class QuestionRepositoryInMemory implements QuestionRepository {
+    update(question: Question): Promise<void> {
+        this.questions = this.questions.map((currentQuestion) => {
+            if (currentQuestion.id.equals(question.id)) {
+                return question;
+            }
+            return question;
+        })
+
+        return Promise.resolve();
+    }
     findById(questionId: UniqueEntityId): Promise<Question | null> {
         const question = this.questions.find(
             (question) => question.id.equals(questionId),

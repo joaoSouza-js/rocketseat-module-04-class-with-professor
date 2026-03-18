@@ -33,9 +33,16 @@ export class Answer extends Entity<AnswerProps> {
         return new Answer(input);
     }
 
-    public canBeDeletedByAuthor(authorId: UniqueEntityId): boolean {
+    public canBeManagedByAuthor(authorId: UniqueEntityId): boolean {
         return this.authorId.equals(authorId)
     }
+
+    public updateContent(content?: string) {
+        if (content === undefined) return;
+        this.content = content;
+        this.touch();
+    }
+
 
     private touch() {
         this.props.updatedAt = new Date();

@@ -4,7 +4,7 @@ import { Answer } from "@/domain/forum/enterprise/entities/answer";
 
 interface AnswerQuestionUseCaseRequest {
     questionId: string;
-    instructorId: string;
+    authorId: string;
     content: string;
 }
 
@@ -25,11 +25,11 @@ export class AnswerQuestionUseCase {
 
     async execute(request: AnswerQuestionUseCaseRequest): Promise<Answer> {
         const questionId = UniqueEntityId.fromString(request.questionId);
-        const instructorId = UniqueEntityId.fromString(request.instructorId);
+        const authorId = UniqueEntityId.fromString(request.authorId);
 
         const answer = Answer.create({
             questionId: questionId,
-            authorId: instructorId,
+            authorId: authorId,
             content: request.content,
         });
 

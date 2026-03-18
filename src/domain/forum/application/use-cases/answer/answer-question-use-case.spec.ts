@@ -19,7 +19,7 @@ describe(" answer question use case", () => {
     it("should create a answer", async () => {
         const result = await sut.execute({
             questionId: "1",
-            instructorId: "1",
+            authorId: "1",
             content: "content",
         });
         expect(result).toBeTruthy();

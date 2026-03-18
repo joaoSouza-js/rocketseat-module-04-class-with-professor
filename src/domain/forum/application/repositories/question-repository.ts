@@ -12,4 +12,5 @@ export interface QuestionRepository {
     findBySlug(slug: SlugValueObject): Promise<Question | null>;
     findById(questionId: UniqueEntityId): Promise<Question | null>;
     delete(questionId: UniqueEntityId): Promise<null>;
+    update(question: Question): Promise<void>;
 }

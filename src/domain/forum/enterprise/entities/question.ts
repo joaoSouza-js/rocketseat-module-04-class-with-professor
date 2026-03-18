@@ -38,8 +38,20 @@ export class Question extends Entity<QuestionProps> {
         return new Question(input, _id);
     }
 
-    public canBeDeletedByAuthor(authorId: UniqueEntityId): boolean {
+    public canBeManagedByAuthor(authorId: UniqueEntityId): boolean {
         return this.authorId.equals(authorId)
+    }
+
+    public updateTitle(title?: string) {
+        if (title === undefined) return;
+        this.title = title
+        this.touch();
+    }
+
+    public updateContent(content?: string) {
+        if (content === undefined) return;
+        this.content = content;
+        this.touch();
     }
 
     private touch() {
@@ -74,7 +86,8 @@ export class Question extends Entity<QuestionProps> {
 
 
 
-    set title(title: string) {
+    set title(title: string | undefined) {
+        if (!title) return
         this.props.title = title;
         this.props.slug = SlugValueObject.create(title);
         this.touch();

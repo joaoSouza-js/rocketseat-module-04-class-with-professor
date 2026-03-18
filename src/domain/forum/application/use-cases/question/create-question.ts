@@ -1,6 +1,6 @@
 import { UniqueEntityId } from "@/core/entities/unique-entity-id";
-import { Question } from "../../../enterprise/entities/question";
-import type { QuestionRepository } from "../../repositories/question-repository";
+import type { QuestionRepository } from "@/domain/forum/application/repositories/question-repository";
+import { Question } from "@/domain/forum/enterprise/entities/question";
 
 interface Repositories {
     questionRepository: QuestionRepository;
@@ -16,7 +16,7 @@ interface CreateQuestionUseCaseRequest {
     authorId: string;
 }
 interface CreateQuestionUseCaseResponse {
-    question: Question
+    question: Question;
 }
 export class CreateQuestionUseCase {
     questionRepository: QuestionRepository;
@@ -25,7 +25,9 @@ export class CreateQuestionUseCase {
         this.questionRepository = deps.repositories.questionRepository;
     }
 
-    async execute(input: CreateQuestionUseCaseRequest): Promise<CreateQuestionUseCaseResponse> {
+    async execute(
+        input: CreateQuestionUseCaseRequest,
+    ): Promise<CreateQuestionUseCaseResponse> {
         const newQuestion = Question.create({
             title: input.title,
             content: input.content,
@@ -35,7 +37,7 @@ export class CreateQuestionUseCase {
         await this.questionRepository.save(newQuestion);
 
         return {
-            question: newQuestion
-        }
+            question: newQuestion,
+        };
     }
 }
