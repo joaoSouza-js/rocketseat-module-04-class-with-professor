@@ -1,0 +1,13 @@
+{
+  "type": "module",
+  "dependencies": {
+    "@faker-js/faker": "^10.3.0",
+    "init": "^0.1.2",
+    "vitest": "^4.1.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.4.7",
+    "@types/node": "^25.5.0",
+    "typescript": "^5.9.3"
+  }
+}
