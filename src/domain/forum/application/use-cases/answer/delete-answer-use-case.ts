@@ -1,6 +1,6 @@
 import { UniqueEntityId } from "@/core/entities/unique-entity-id";
-import { ResourceNotFoundError } from "@/domain/forum/application/error/resource-not-found-error";
-import { UnauthorizedActionError } from "@/domain/forum/application/error/unauthorized-action-error";
+import { ensureExists } from "@/core/guards/ensure-exist";
+import { ensureOwnership } from "@/core/guards/ensure-ownership";
 import type { AnswerRepository } from "@/domain/forum/application/repositories/answer-repository";
 
 interface Repositories {
@@ -33,15 +33,11 @@ export class DeleteAnswerUseCase {
         const authorId = UniqueEntityId.fromString(input.authorId);
         const answerId = UniqueEntityId.fromString(input.answerId);
 
-        const answer = await this.answerRepository.findById(answerId);
+        const answerOrNull = await this.answerRepository.findById(answerId);
 
-        if (answer === null) {
-            throw new ResourceNotFoundError("Answer", answerId.toString());
-        }
+        const answer = ensureExists(answerOrNull, "Answer", answerId.toString());
 
-        if (answer.canBeManagedByAuthor(authorId) === false) {
-            throw new UnauthorizedActionError("Answer", answerId.toString());
-        }
+        ensureOwnership(answer.authorId, authorId, "Answer");
 
         await this.answerRepository.delete(answerId);
 

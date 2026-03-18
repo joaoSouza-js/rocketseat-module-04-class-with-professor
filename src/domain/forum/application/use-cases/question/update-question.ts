@@ -1,8 +1,8 @@
 import { UniqueEntityId } from "@/core/entities/unique-entity-id";
+import { ensureExists } from "@/core/guards/ensure-exist";
+import { ensureOwnership } from "@/core/guards/ensure-ownership";
 import type { QuestionRepository } from "@/domain/forum/application/repositories/question-repository";
 import type { Question } from "@/domain/forum/enterprise/entities/question";
-import { ResourceNotFoundError } from "../../error/resource-not-found-error";
-import { UnauthorizedActionError } from "../../error/unauthorized-action-error";
 
 interface Repositories {
     questionRepository: QuestionRepository;
@@ -22,10 +22,6 @@ interface UpdateQuestionUseCaseResponse {
     question: Question;
 }
 
-
-
-
-
 export class UpdateQuestionUseCase {
     questionRepository: QuestionRepository;
 
@@ -38,15 +34,15 @@ export class UpdateQuestionUseCase {
     ): Promise<UpdateQuestionUseCaseResponse> {
         const authorId = UniqueEntityId.fromString(input.authorId);
         const questionId = UniqueEntityId.fromString(input.questionId);
-        const question = await this.questionRepository.findById(questionId);
+        const questionOrNull = await this.questionRepository.findById(questionId);
 
-        if (question === null) {
-            throw new ResourceNotFoundError("Question", questionId.toString());
-        }
+        const question = ensureExists(
+            questionOrNull,
+            "Question",
+            questionId.toString(),
+        );
 
-        if (question.canBeManagedByAuthor(authorId) === false) {
-            throw new UnauthorizedActionError("Question", questionId.toString());
-        }
+        ensureOwnership(question.authorId, authorId, "Question");
 
         question.updateTitle(input.title);
         question.updateContent(input.content);
@@ -58,5 +54,3 @@ export class UpdateQuestionUseCase {
         };
     }
 }
-
-

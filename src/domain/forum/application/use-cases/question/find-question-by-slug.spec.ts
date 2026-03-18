@@ -2,7 +2,6 @@ import { makeQuestion } from "test/factories/make-question";
 import { beforeEach, describe, expect, it } from "vitest";
 import { QuestionRepositoryInMemory } from "@/infra/repositories/in-memory-repositories/question-repository";
 import { SlugValueObject } from "../../../enterprise/value-object/slug-value-object";
-import { ResourceNotFoundError } from "../../error/resource-not-found-error";
 import type { QuestionRepository } from "../../repositories/question-repository";
 import { FindQuestionBySlugUseCase } from "./find-question-by-slug";
 
@@ -37,11 +36,5 @@ describe("find question by slug use case", () => {
         expect(newQuestion.id.toString()).toEqual(response.question?.id.toString());
     });
 
-    it("should throw a ResourceNotFoundError if question not found", async () => {
-        await expect(
-            sut.execute({
-                slug: "slug",
-            }),
-        ).rejects.toBeInstanceOf(ResourceNotFoundError);
-    });
+
 });

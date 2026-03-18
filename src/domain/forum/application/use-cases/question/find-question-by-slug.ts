@@ -1,6 +1,6 @@
+import { ensureExists } from "@/core/guards/ensure-exist";
 import type { Question } from "../../../enterprise/entities/question";
 import { SlugValueObject } from "../../../enterprise/value-object/slug-value-object";
-import { ResourceNotFoundError } from "../../error/resource-not-found-error";
 import type { QuestionRepository } from "../../repositories/question-repository";
 
 interface Repositories {
@@ -29,11 +29,8 @@ export class FindQuestionBySlugUseCase {
     ): Promise<FindQuestionBySlugUseCaseResponse> {
         const slug = SlugValueObject.fromString(input.slug);
 
-        const question = await this.questionRepository.findBySlug(slug);
-
-        if (!question) {
-            throw new ResourceNotFoundError("Question", slug.value);
-        }
+        const questionOrNull = await this.questionRepository.findBySlug(slug);
+        const question = ensureExists(questionOrNull, "Question", input.slug);
 
         return {
             question: question,
