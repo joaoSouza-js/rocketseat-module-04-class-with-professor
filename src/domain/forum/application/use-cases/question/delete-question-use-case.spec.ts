@@ -2,7 +2,7 @@ import { makeQuestion } from "test/factories/make-question";
 import { beforeEach, describe, expect, it } from "vitest";
 import { UniqueEntityId } from "@/core/entities/unique-entity-id";
 import { QuestionRepositoryInMemory } from "@/infra/repositories/in-memory-repositories/question-repository";
-import type { QuestionRepository } from "../repositories/question-repository";
+import type { QuestionRepository } from "../../repositories/question-repository";
 import { DeleteQuestionUseCase } from "./delete-question-use-case";
 
 describe("delete question use case", () => {

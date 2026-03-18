@@ -1,7 +1,7 @@
-import type { Question } from "../../enterprise/entities/question";
-import { SlugValueObject } from "../../enterprise/value-object/slug-value-object";
-import { ResourceNotFoundError } from "../error/resource-not-found-error";
-import type { QuestionRepository } from "../repositories/question-repository";
+import type { Question } from "../../../enterprise/entities/question";
+import { SlugValueObject } from "../../../enterprise/value-object/slug-value-object";
+import { ResourceNotFoundError } from "../../error/resource-not-found-error";
+import type { QuestionRepository } from "../../repositories/question-repository";
 
 interface Repositories {
     questionRepository: QuestionRepository;

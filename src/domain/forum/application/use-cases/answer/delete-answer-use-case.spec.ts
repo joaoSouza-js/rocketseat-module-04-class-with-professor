@@ -1,9 +1,9 @@
 import { makeAnswer } from "test/factories/make-answers";
 import { beforeEach, describe, expect, it } from "vitest";
 import { AnswerRepositoryInMemory } from "@/infra/repositories/in-memory-repositories/answer-repository";
-import { ResourceNotFoundError } from "../error/resource-not-found-error";
-import { UnauthorizedActionError } from "../error/unauthorized-action-error";
-import type { AnswerRepository } from "../repositories/answer-repository";
+import { ResourceNotFoundError } from "../../error/resource-not-found-error";
+import { UnauthorizedActionError } from "../../error/unauthorized-action-error";
+import type { AnswerRepository } from "../../repositories/answer-repository";
 import { DeleteAnswerUseCase } from "./delete-answer-use-case";
 
 describe("delete question use case", () => {

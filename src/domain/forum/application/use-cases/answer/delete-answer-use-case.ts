@@ -1,7 +1,7 @@
 import { UniqueEntityId } from "@/core/entities/unique-entity-id";
-import { ResourceNotFoundError } from "../error/resource-not-found-error";
-import { UnauthorizedActionError } from "../error/unauthorized-action-error";
-import type { AnswerRepository } from "../repositories/answer-repository";
+import { ResourceNotFoundError } from "@/domain/forum/application/error/resource-not-found-error";
+import { UnauthorizedActionError } from "@/domain/forum/application/error/unauthorized-action-error";
+import type { AnswerRepository } from "@/domain/forum/application/repositories/answer-repository";
 
 interface Repositories {
     answerRepository: AnswerRepository;

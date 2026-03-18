@@ -1,6 +1,6 @@
 import { UniqueEntityId } from "@/core/entities/unique-entity-id";
-import { Answer } from "../../enterprise/entities/answer";
-import type { AnswerRepository } from "../repositories/answer-repository";
+import type { AnswerRepository } from "@/domain/forum/application/repositories/answer-repository";
+import { Answer } from "@/domain/forum/enterprise/entities/answer";
 
 interface AnswerQuestionUseCaseRequest {
     questionId: string;
