@@ -6,4 +6,5 @@ export interface AnswerRepository {
     findById(answerId: UniqueEntityId): Promise<Answer | null>;
     delete(answerId: UniqueEntityId): Promise<null>;
     update(answer: Answer): Promise<void>;
+    findByQuestionId(questionId: UniqueEntityId): Promise<Answer[]>;
 }

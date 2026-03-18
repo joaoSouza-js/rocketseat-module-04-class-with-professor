@@ -7,10 +7,16 @@ export interface DeleteQuestion {
     questionId: UniqueEntityId;
 }
 
+export interface findLatestProps {
+    page?: number;
+    limit?: number;
+}
+
 export interface QuestionRepository {
-    save(question: Question): Promise<void>;
+    save(question: Question): Promise<Question>;
     findBySlug(slug: SlugValueObject): Promise<Question | null>;
     findById(questionId: UniqueEntityId): Promise<Question | null>;
     delete(questionId: UniqueEntityId): Promise<null>;
     update(question: Question): Promise<void>;
+    findLatest(props: findLatestProps): Promise<Question[]>;
 }

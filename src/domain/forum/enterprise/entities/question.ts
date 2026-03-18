@@ -74,6 +74,10 @@ export class Question extends Entity<QuestionProps> {
         return this.props.authorId
     }
 
+    get createdAt() {
+        return this.props.createdAt
+    }
+
     get isNew() {
         const threeDaysAgo = new Date();
         threeDaysAgo.setDate(threeDaysAgo.getDate() - 3);

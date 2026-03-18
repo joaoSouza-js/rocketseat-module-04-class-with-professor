@@ -1,11 +1,23 @@
 import type { UniqueEntityId } from "@/core/entities/unique-entity-id";
 import type {
+    findLatestProps,
     QuestionRepository
 } from "@/domain/forum/application/repositories/question-repository";
 import type { Question } from "@/domain/forum/enterprise/entities/question";
 import type { SlugValueObject } from "@/domain/forum/enterprise/value-object/slug-value-object";
 
 export class QuestionRepositoryInMemory implements QuestionRepository {
+    findLatest(props: findLatestProps): Promise<Question[]> {
+        const { limit = 10, page = 1 } = props
+
+        const questionSortedByLastDate = this.questions.sort((a, b) => {
+            return b.createdAt.getTime() - a.createdAt.getTime()
+        })
+
+        const questions = questionSortedByLastDate.slice((page - 1) * limit, page * limit)
+        return Promise.resolve(questions)
+    }
+
     update(question: Question): Promise<void> {
         this.questions = this.questions.map((currentQuestion) => {
             if (currentQuestion.id.equals(question.id)) {
@@ -32,9 +44,10 @@ export class QuestionRepositoryInMemory implements QuestionRepository {
 
     private questions: Question[] = [];
 
-    save(question: Question): Promise<void> {
+    save(question: Question): Promise<Question> {
         this.questions.push(question);
-        return Promise.resolve();
+        return Promise.resolve(question);
+
     }
 
     findBySlug(slug: SlugValueObject): Promise<Question | null> {

@@ -3,6 +3,10 @@ import type { AnswerRepository } from "@/domain/forum/application/repositories/a
 import type { Answer } from "@/domain/forum/enterprise/entities/answer";
 
 export class AnswerRepositoryInMemory implements AnswerRepository {
+    findByQuestionId(questionId: UniqueEntityId): Promise<Answer[]> {
+        const answers = this.answers.filter((answer) => answer.questionId.equals(questionId));
+        return Promise.resolve(answers);
+    }
     update(answer: Answer): Promise<void> {
         const index = this.answers.findIndex((currentAnswer) => currentAnswer.id.equals(answer.id));
         this.answers[index] = answer;
