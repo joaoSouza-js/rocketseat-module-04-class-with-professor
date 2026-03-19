@@ -15,7 +15,7 @@ interface FindQuestionBySlugUseCaseRequest {
     slug: string;
 }
 interface FindQuestionBySlugUseCaseResponse {
-    question: Question
+    question: Question;
 }
 export class FindQuestionBySlugUseCase {
     questionRepository: QuestionRepository;

@@ -35,6 +35,4 @@ describe("find question by slug use case", () => {
         expect(response).toBeTruthy();
         expect(newQuestion.id.toString()).toEqual(response.question?.id.toString());
     });
-
-
 });

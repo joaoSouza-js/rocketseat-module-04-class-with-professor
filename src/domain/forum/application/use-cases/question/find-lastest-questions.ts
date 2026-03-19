@@ -10,8 +10,8 @@ interface FindLatestQuestionUseCaseDeps {
 }
 
 interface FindLatestQuestionUseCaseRequest {
-    page?: number,
-    limit?: number
+    page?: number;
+    limit?: number;
 }
 
 interface FindLatestQuestionUseCaseResponse {
@@ -27,8 +27,6 @@ export class FindLatestQuestionUseCase {
     async execute(
         input: FindLatestQuestionUseCaseRequest,
     ): Promise<FindLatestQuestionUseCaseResponse> {
-
-
         const questions = await this.questionRepository.findLatest({
             limit: input.limit,
             page: input.page,

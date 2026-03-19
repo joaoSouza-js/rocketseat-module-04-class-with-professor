@@ -32,7 +32,12 @@ describe("delete question use case", () => {
             questionId: newQuestion.id.toString(),
         });
 
+
         expect(newQuestion.id.toString()).toBe(response.questionId);
+        const question = await questionRepository.findById(newQuestion.id)
+
+        expect(question).toBeFalsy()
+
     });
 
     it("should throw error when question not found", async () => {
