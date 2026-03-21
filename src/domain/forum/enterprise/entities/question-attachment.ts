@@ -7,19 +7,20 @@ export interface QuestionAttachmentProps extends AttachmentProps {
 
 type createQuestionAttachmentProps = Pick<
     QuestionAttachmentProps,
-    "questionId" | "title" | "link"
+    "questionId" | "link"
 >;
 
 export class QuestionAttachment extends Attachment<QuestionAttachmentProps> {
 
+
     static create(input: createQuestionAttachmentProps): QuestionAttachment {
-        const { questionId, link, title } = input;
+        const { questionId, link, } = input;
 
         return new QuestionAttachment({
             questionId,
             createdAt: new Date(),
             link: link,
-            title: title,
+
         });
     }
 

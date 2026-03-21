@@ -1,4 +1,3 @@
-
 import { beforeEach, describe, expect, it } from "vitest";
 import { QuestionRepositoryInMemory } from "@/infra/repositories/in-memory-repositories/question-repository";
 import type { QuestionRepository } from "../../repositories/question-repository";
@@ -22,8 +21,17 @@ describe("create question use case", () => {
             title: "title",
             content: "content",
             authorId: "1",
+            attachmentsIds: ["39029", "32232"],
         });
         expect(result).toBeTruthy();
         expect(result.question.id.toString()).toEqual(expect.any(String));
-    })
+        expect(result.question.attachments).toHaveLength(2);
+        expect(result.question.attachments).toEqual(expect.arrayContaining([expect.objectContaining({
+            link: "39029"
+        })]))
+
+        const question = await questionRepository.findById(result.question.id);
+
+        expect(question).toBeTruthy()
+    });
 });

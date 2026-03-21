@@ -25,6 +25,7 @@ interface CreateQuestion {
 export class Question extends AggregateRoot<QuestionProps> {
     static create(input: CreateQuestion) {
         const slug = SlugValueObject.create(input.title);
+
         const createdAt = new Date();
         return new Question({
             ...input,
@@ -92,6 +93,10 @@ export class Question extends AggregateRoot<QuestionProps> {
         return this.props.bestAnswerId;
     }
 
+    get attachments() {
+        return this.props.attachments;
+    }
+
 
 
     set title(title: string | undefined) {
@@ -110,5 +115,9 @@ export class Question extends AggregateRoot<QuestionProps> {
     set content(content: string) {
         this.props.content = content;
         this.touch();
+    }
+
+    set attachments(attachments: QuestionAttachment[]) {
+        this.props.attachments = attachments
     }
 }
