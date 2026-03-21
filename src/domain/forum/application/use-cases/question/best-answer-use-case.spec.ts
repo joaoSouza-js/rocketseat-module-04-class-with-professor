@@ -1,4 +1,4 @@
-import { makeAnswer } from "test/factories/make-answers";
+import { makeAnswer } from "test/factories/make-answer";
 import { makeQuestion } from "test/factories/make-question";
 import { beforeEach, describe, expect, it } from "vitest";
 import { AnswerRepositoryInMemory } from "@/infra/repositories/in-memory-repositories/answer-repository";

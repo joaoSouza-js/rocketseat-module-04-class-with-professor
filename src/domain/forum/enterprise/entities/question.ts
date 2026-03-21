@@ -1,7 +1,6 @@
 import { Entity } from "@/core/entities/entity";
 import type { UniqueEntityId } from "@/core/entities/unique-entity-id";
 import { SlugValueObject } from "@/domain/forum/enterprise/value-object/slug-value-object";
-import type { Comment } from "./comment";
 
 export interface QuestionProps {
     slug: SlugValueObject;
@@ -11,7 +10,7 @@ export interface QuestionProps {
     bestAnswerId?: UniqueEntityId;
     createdAt: Date;
     updatedAt?: Date;
-    comments: Comment[];
+
 }
 
 interface CreateQuestion {
@@ -29,7 +28,6 @@ export class Question extends Entity<QuestionProps> {
             ...input,
             slug: slug,
             createdAt,
-            comments: [],
         });
     }
 
@@ -50,15 +48,6 @@ export class Question extends Entity<QuestionProps> {
     public updateContent(content?: string) {
         if (content === undefined) return;
         this.content = content;
-        this.touch();
-    }
-
-    getComments(): Comment[] {
-        return this.props.comments
-    }
-
-    addComment(comment: Comment) {
-        this.props.comments.push(comment);
         this.touch();
     }
 

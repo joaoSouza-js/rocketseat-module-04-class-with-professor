@@ -1,6 +1,5 @@
 import { Entity } from "@/core/entities/entity";
 import type { UniqueEntityId } from "@/core/entities/unique-entity-id";
-import type { Comment } from "./comment";
 
 export interface AnswerProps {
     content: string;
@@ -8,7 +7,7 @@ export interface AnswerProps {
     questionId: UniqueEntityId;
     createdAt: Date;
     updatedAt?: Date;
-    comments: Comment[];
+
 }
 
 interface CreateAnswerProps {
@@ -24,7 +23,7 @@ export class Answer extends Entity<AnswerProps> {
         return new Answer({
             ...input,
             createdAt,
-            comments: [],
+
         });
     }
 
@@ -42,14 +41,6 @@ export class Answer extends Entity<AnswerProps> {
         this.touch();
     }
 
-    getComments(): Comment[] {
-        return this.props.comments;
-    }
-
-    addComment(comment: Comment) {
-        this.props.comments.push(comment);
-        this.touch();
-    }
 
     private touch() {
         this.props.updatedAt = new Date();

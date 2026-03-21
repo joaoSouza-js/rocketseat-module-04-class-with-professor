@@ -8,30 +8,28 @@ export interface CommentProps {
     updatedAt?: Date;
 }
 
-interface CreateCommentProps {
-    authorId: UniqueEntityId;
-    content: string;
-}
 
-export class Comment extends Entity<CommentProps> {
-    static create(input: CreateCommentProps): Comment {
-        const now = new Date()
+export abstract class Comment<Props extends CommentProps> extends Entity<Props> {
 
-        return new Comment({
-            createdAt: now,
-            ...input
-        })
-    }
 
-    static rehydrate(props: CommentProps): Comment {
-        return new Comment(props)
-    }
-
+    get createdAt() { return this.props.createdAt }
+    get updatedAt(): Date | undefined { return this.props.updatedAt }
 
     get authorId() { return this.props.authorId }
     get content() { return this.props.content }
 
+    private touch() {
+        this.props.updatedAt = new Date()
+    }
+
+
     set content(value: string) {
         this.content = value
+        this.touch()
+    }
+
+    set updatedAt(value: Date) {
+        this.updatedAt = value
+        this.touch()
     }
 }

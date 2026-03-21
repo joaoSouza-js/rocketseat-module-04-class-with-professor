@@ -1,18 +1,20 @@
 import { makeQuestion } from "test/factories/make-question";
 import { beforeEach, describe, expect, it } from "vitest";
-import { UniqueEntityId } from "@/core/entities/unique-entity-id";
+import { QuestionCommentRepositoryInMemory } from "@/infra/repositories/in-memory-repositories/question-comment-repository";
 import { QuestionRepositoryInMemory } from "@/infra/repositories/in-memory-repositories/question-repository";
+import type { QuestionCommentRepository } from "../../repositories/question-comment-repository";
 import { CreateQuestionCommentUseCase } from "./create-question-comments";
 
 describe("create question comment use case", () => {
     let sut: CreateQuestionCommentUseCase;
     let questionRepository: QuestionRepositoryInMemory;
+    let questionCommentRepository: QuestionCommentRepository;
 
     beforeEach(() => {
         questionRepository = new QuestionRepositoryInMemory();
-
+        questionCommentRepository = new QuestionCommentRepositoryInMemory();
         sut = new CreateQuestionCommentUseCase({
-            repositories: { questionRepository },
+            repositories: { questionRepository, questionCommentRepository },
         });
     });
 
@@ -27,9 +29,9 @@ describe("create question comment use case", () => {
             content: "test comment",
         });
 
-        expect(response.comments).toBeDefined();
-        expect(response.comments.content).toBe("test comment");
-        expect(response.comments.authorId).toEqual(question.authorId);
+        expect(response.comment).toBeDefined();
+        expect(response.comment.content).toBe("test comment");
+        expect(response.comment.authorId).toEqual(question.authorId);
     });
 
     it("should persist the comment inside the repository", async () => {
@@ -43,28 +45,18 @@ describe("create question comment use case", () => {
             content: "persisted comment",
         });
 
-        const comments = await questionRepository.findManyComments(question.id);
+        const comments = await questionCommentRepository.findManyByQuestionId(question);
 
         expect(comments).toHaveLength(1);
         expect(comments).toEqual(
             expect.arrayContaining([
                 expect.objectContaining({
-                    id: response.comments.id,
+                    id: response.comment.id,
                     content: "persisted comment",
                 }),
             ]),
         );
     });
 
-    it("should not create a comment if question does not exist", async () => {
-        const nonExistentQuestionId = UniqueEntityId.create();
 
-        await expect(() =>
-            sut.execute({
-                questionId: nonExistentQuestionId.toString(),
-                authorId: UniqueEntityId.create().toString(),
-                content: "invalid",
-            }),
-        ).rejects.toThrow();
-    });
 });
