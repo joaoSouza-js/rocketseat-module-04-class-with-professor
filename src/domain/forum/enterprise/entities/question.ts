@@ -1,6 +1,7 @@
-import { Entity } from "@/core/entities/entity";
+import { AggregateRoot } from "@/core/entities/aggregate-root";
 import type { UniqueEntityId } from "@/core/entities/unique-entity-id";
 import { SlugValueObject } from "@/domain/forum/enterprise/value-object/slug-value-object";
+import type { QuestionAttachment } from "./question-attachment";
 
 export interface QuestionProps {
     slug: SlugValueObject;
@@ -8,19 +9,20 @@ export interface QuestionProps {
     content: string;
     authorId: UniqueEntityId;
     bestAnswerId?: UniqueEntityId;
+    attachments: QuestionAttachment[];
     createdAt: Date;
     updatedAt?: Date;
-
 }
 
 interface CreateQuestion {
     title: string;
     content: string;
     authorId: UniqueEntityId;
+    attachments?: QuestionAttachment[];
     updatedAt?: Date;
 }
 
-export class Question extends Entity<QuestionProps> {
+export class Question extends AggregateRoot<QuestionProps> {
     static create(input: CreateQuestion) {
         const slug = SlugValueObject.create(input.title);
         const createdAt = new Date();
@@ -28,6 +30,7 @@ export class Question extends Entity<QuestionProps> {
             ...input,
             slug: slug,
             createdAt,
+            attachments: input.attachments ?? [],
         });
     }
 
@@ -86,8 +89,10 @@ export class Question extends Entity<QuestionProps> {
     }
 
     get bestAnswerId(): UniqueEntityId | undefined {
-        return this.props.bestAnswerId
+        return this.props.bestAnswerId;
     }
+
+
 
     set title(title: string | undefined) {
         if (!title) return;

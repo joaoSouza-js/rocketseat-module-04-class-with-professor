@@ -42,7 +42,10 @@ describe("find question comments use case", () => {
         expect(comment.authorId.toString()).toBe(question.authorId.toString());
         expect(comment.questionId.toString()).toBe(question.id.toString());
 
-        const questionComments = await questionCommentRepository.findManyByQuestionId(question);
+        const questionComments = await questionCommentRepository.findManyByQuestionId(question.id, {
+            limit: 10,
+            page: 1
+        });
 
 
         expect(questionComments).toHaveLength(8);
@@ -66,7 +69,11 @@ describe("find question comments use case", () => {
             questionId: question.id.toString(),
         });
 
-        const questionComments = await questionCommentRepository.findManyByQuestionId(question);
+        const questionComments = await questionCommentRepository.findManyByQuestionId(question.id, {
+            limit: 10,
+            page: 1
+        });
+
 
 
         expect(questionComments).toHaveLength(8);

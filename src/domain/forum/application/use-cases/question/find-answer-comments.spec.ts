@@ -34,6 +34,8 @@ describe("find answer comments use case", () => {
 
         const response = await sut.execute({
             answerId: answer.id.toString(),
+            page: 1,
+            limit: 10
         });
 
         const comment = response.comments[0];
@@ -43,7 +45,10 @@ describe("find answer comments use case", () => {
         expect(comment.answerId.toString()).toBe(answer.id.toString());
 
         const answerComments =
-            await answerCommentRepository.findManyByAnswerId(answer);
+            await answerCommentRepository.findManyByAnswerId(answer.id, {
+                page: 1,
+                limit: 10
+            });
 
         expect(answerComments).toHaveLength(8);
     });
@@ -61,12 +66,17 @@ describe("find answer comments use case", () => {
         });
         await Promise.all(commentsAnswerPromise);
 
-        const response = await sut.execute({
+        await sut.execute({
             answerId: answer.id.toString(),
+            page: 1,
+            limit: 10
         });
 
         const answerComments =
-            await answerCommentRepository.findManyByAnswerId(answer);
+            await answerCommentRepository.findManyByAnswerId(answer.id, {
+                page: 1,
+                limit: 10
+            });
 
         expect(answerComments).toHaveLength(8);
     });
@@ -88,6 +98,8 @@ describe("find answer comments use case", () => {
 
         const response = await sut.execute({
             answerId: secondAnswer.id.toString(),
+            page: 1,
+            limit: 10
         });
 
         expect(response.comments).toHaveLength(0);

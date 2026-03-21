@@ -1,6 +1,6 @@
 import type { UniqueEntityId } from "@/core/entities/unique-entity-id";
+import type { PaginationParams } from "@/core/repositories/pagination-params";
 import type { QuestionCommentRepository } from "@/domain/forum/application/repositories/question-comment-repository";
-import type { Question } from "@/domain/forum/enterprise/entities/question";
 import type { QuestionComment } from "@/domain/forum/enterprise/entities/question-comment";
 
 export class QuestionCommentRepositoryInMemory
@@ -13,10 +13,16 @@ export class QuestionCommentRepositoryInMemory
     }
     questionComments: QuestionComment[] = [];
 
-    findManyByQuestionId(Question: Question): Promise<QuestionComment[]> {
-        const questionsComment = this.questionComments.filter((questionComment) => {
-            return questionComment.questionId.equals(Question.id);
-        });
+    findManyByQuestionId(
+        questionId: UniqueEntityId,
+        params: PaginationParams,
+    ): Promise<QuestionComment[]> {
+        const { page = 1, limit = 10 } = params;
+        const questionsComment = this.questionComments
+            .filter((questionComment) => {
+                return questionComment.questionId.equals(questionId);
+            })
+            .slice((page - 1) * page, page * limit);
 
         return Promise.resolve(questionsComment);
     }

@@ -45,7 +45,10 @@ describe("create answer comment use case", () => {
             content: "persisted comment",
         });
 
-        const comments = await answerCommentRepository.findManyByAnswerId(answer);
+        const comments = await answerCommentRepository.findManyByAnswerId(answer.id, {
+            limit: 10,
+            page: 1
+        });
 
         expect(comments).toHaveLength(1);
         expect(comments).toEqual(

@@ -36,7 +36,10 @@ describe("find question comments use case", () => {
         });
 
         const questionComments =
-            await questionCommentRepository.findManyByQuestionId(question);
+            await questionCommentRepository.findManyByQuestionId(question.id, {
+                limit: 10,
+                page: 10
+            });
 
         expect(questionComments).toHaveLength(0);
     });

@@ -36,7 +36,10 @@ describe("find answer comments use case", () => {
         });
 
         const answerComments =
-            await answerCommentRepository.findManyByAnswerId(answer);
+            await answerCommentRepository.findManyByAnswerId(answer.id, {
+                limit: 10,
+                page: 10
+            });
 
         expect(answerComments).toHaveLength(0);
     });
