@@ -1,7 +1,7 @@
 import { AggregateRoot } from "@/core/entities/aggregate-root";
 import type { UniqueEntityId } from "@/core/entities/unique-entity-id";
 import { SlugValueObject } from "@/domain/forum/enterprise/value-object/slug-value-object";
-import type { QuestionAttachment } from "./question-attachment";
+import { QuestionAttachmentList } from "./question-attachment-list";
 
 export interface QuestionProps {
     slug: SlugValueObject;
@@ -9,7 +9,7 @@ export interface QuestionProps {
     content: string;
     authorId: UniqueEntityId;
     bestAnswerId?: UniqueEntityId;
-    attachments: QuestionAttachment[];
+    attachments: QuestionAttachmentList;
     createdAt: Date;
     updatedAt?: Date;
 }
@@ -18,7 +18,7 @@ interface CreateQuestion {
     title: string;
     content: string;
     authorId: UniqueEntityId;
-    attachments?: QuestionAttachment[];
+    attachments?: QuestionAttachmentList;
     updatedAt?: Date;
 }
 
@@ -31,7 +31,7 @@ export class Question extends AggregateRoot<QuestionProps> {
             ...input,
             slug: slug,
             createdAt,
-            attachments: input.attachments ?? [],
+            attachments: input.attachments ?? new QuestionAttachmentList(),
         });
     }
 
@@ -43,17 +43,6 @@ export class Question extends AggregateRoot<QuestionProps> {
         return this.authorId.equals(authorId);
     }
 
-    public updateTitle(title?: string) {
-        if (title === undefined) return;
-        this.title = title;
-        this.touch();
-    }
-
-    public updateContent(content?: string) {
-        if (content === undefined) return;
-        this.content = content;
-        this.touch();
-    }
 
     private touch() {
         this.props.updatedAt = new Date();
@@ -86,6 +75,7 @@ export class Question extends AggregateRoot<QuestionProps> {
     }
 
     get excerpt() {
+        if (!this.content) return '';
         return this.content.substring(0, 120).trimEnd().concat("...");
     }
 
@@ -112,12 +102,14 @@ export class Question extends AggregateRoot<QuestionProps> {
         this.touch();
     }
 
-    set content(content: string) {
+    set content(content: string | undefined) {
+        if (!content) return;
         this.props.content = content;
         this.touch();
     }
 
-    set attachments(attachments: QuestionAttachment[]) {
+    set attachments(attachments: QuestionAttachmentList) {
         this.props.attachments = attachments
+        this.touch();
     }
 }

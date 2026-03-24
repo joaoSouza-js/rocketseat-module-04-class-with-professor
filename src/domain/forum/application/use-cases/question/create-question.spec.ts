@@ -25,11 +25,7 @@ describe("create question use case", () => {
         });
         expect(result).toBeTruthy();
         expect(result.question.id.toString()).toEqual(expect.any(String));
-        expect(result.question.attachments).toHaveLength(2);
-        expect(result.question.attachments).toEqual(expect.arrayContaining([expect.objectContaining({
-            link: "39029"
-        })]))
-
+        expect(result.question.attachments.currentItems).toHaveLength(2);
         const question = await questionRepository.findById(result.question.id);
 
         expect(question).toBeTruthy()

@@ -2,6 +2,7 @@ import { UniqueEntityId } from "@/core/entities/unique-entity-id";
 import type { QuestionRepository } from "@/domain/forum/application/repositories/question-repository";
 import { Question } from "@/domain/forum/enterprise/entities/question";
 import { QuestionAttachment } from "@/domain/forum/enterprise/entities/question-attachment";
+import { QuestionAttachmentList } from "@/domain/forum/enterprise/entities/question-attachment-list";
 
 interface Repositories {
     questionRepository: QuestionRepository;
@@ -40,15 +41,16 @@ export class CreateQuestionUseCase {
         const questionAttachments = input.attachmentsIds.map(attachmentId => {
             const attachment = QuestionAttachment.create({
                 questionId: newQuestion.id,
-                link: attachmentId,
-
+                id: UniqueEntityId.fromString(attachmentId), //attachmentId
 
             })
 
             return attachment
         })
 
-        newQuestion.attachments = questionAttachments
+        const questionAttachmentList = new QuestionAttachmentList(questionAttachments)
+
+        newQuestion.attachments = questionAttachmentList
 
         await this.questionRepository.save(newQuestion);
 

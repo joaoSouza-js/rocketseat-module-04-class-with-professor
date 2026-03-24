@@ -4,13 +4,20 @@ import { UniqueEntityId } from "@/core/entities/unique-entity-id";
 import { QuestionRepositoryInMemory } from "@/infra/repositories/in-memory-repositories/question-repository";
 import type { QuestionRepository } from "../../repositories/question-repository";
 import { DeleteQuestionUseCase } from "./delete-question-use-case";
+import { QuestionAttachmentRepository } from "../../repositories/question-attachment-repository.";
+import { QuestionAttachmentRepositoryInMemory } from "@/infra/repositories/in-memory-repositories/question-attachment-repository";
 
 describe("delete question use case", () => {
     let sut: DeleteQuestionUseCase;
     let questionRepository: QuestionRepository;
-
+    let questionAttachmentsRepository: QuestionAttachmentRepository
     beforeEach(() => {
-        questionRepository = new QuestionRepositoryInMemory();
+        questionAttachmentsRepository = new QuestionAttachmentRepositoryInMemory()
+        questionRepository = new QuestionRepositoryInMemory({
+            repositories: {
+                questionAttachmentsRepository: questionAttachmentsRepository
+            }
+        });
         sut = new DeleteQuestionUseCase({
             repositories: {
                 questionRepository: questionRepository,
@@ -37,6 +44,7 @@ describe("delete question use case", () => {
         const question = await questionRepository.findById(newQuestion.id)
 
         expect(question).toBeFalsy()
+        expect(await questionAttachmentsRepository.findManyByQuestionId(newQuestion.id)).toHaveLength(0)
 
     });
 

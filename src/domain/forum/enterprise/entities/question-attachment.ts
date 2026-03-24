@@ -7,25 +7,25 @@ export interface QuestionAttachmentProps extends AttachmentProps {
 
 type createQuestionAttachmentProps = Pick<
     QuestionAttachmentProps,
-    "questionId" | "link"
->;
+    "questionId"
+> & {
+    id: UniqueEntityId
+}
 
 export class QuestionAttachment extends Attachment<QuestionAttachmentProps> {
 
 
     static create(input: createQuestionAttachmentProps): QuestionAttachment {
-        const { questionId, link, } = input;
+        const { questionId, id } = input;
 
         return new QuestionAttachment({
             questionId,
             createdAt: new Date(),
-            link: link,
-
-        });
+        }, id);
     }
 
-    static rehydrate(input: QuestionAttachmentProps): QuestionAttachment {
-        return new QuestionAttachment(input)
+    static rehydrate(input: QuestionAttachmentProps, _id?: UniqueEntityId): QuestionAttachment {
+        return new QuestionAttachment(input, _id)
     }
 
     get questionId() { return this.props.questionId }
