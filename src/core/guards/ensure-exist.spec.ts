@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ResourceNotFoundError } from "@/domain/forum/application/error/resource-not-found-error";
+import { ResourceNotFoundError } from "@/core/error/resource-not-found-error";
 import { ensureExists } from "./ensure-exist";
 
 describe("ensure exist guard", () => {

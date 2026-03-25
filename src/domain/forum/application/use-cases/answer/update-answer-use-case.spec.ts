@@ -2,7 +2,7 @@ import { makeAnswer } from "test/factories/make-answer";
 import { beforeEach, describe, expect, it } from "vitest";
 import { UniqueEntityId } from "@/core/entities/unique-entity-id";
 import { AnswerRepositoryInMemory } from "@/infra/repositories/in-memory-repositories/answer-repository";
-import { ResourceNotFoundError } from "../../error/resource-not-found-error";
+import { ResourceNotFoundError } from "../../../../../core/error/resource-not-found-error";
 import type { AnswerRepository } from "../../repositories/answer-repository";
 import { UpdateAnswerUseCase } from "./update-answer-use-case";
 

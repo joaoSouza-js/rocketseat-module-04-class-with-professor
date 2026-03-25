@@ -1,4 +1,4 @@
-import { ResourceNotFoundError } from "@/domain/forum/application/error/resource-not-found-error"
+import { ResourceNotFoundError } from "@/core/error/resource-not-found-error"
 
 export function ensureExists<T>(
     value: T | null | undefined,

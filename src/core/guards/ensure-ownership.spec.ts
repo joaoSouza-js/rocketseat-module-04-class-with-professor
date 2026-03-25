@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { UnauthorizedActionError } from "@/domain/forum/application/error/unauthorized-action-error";
+import { UnauthorizedActionError } from "@/core/error/unauthorized-action-error";
 import { UniqueEntityId } from "../entities/unique-entity-id";
 import { ensureOwnership } from "./ensure-ownership";
 
