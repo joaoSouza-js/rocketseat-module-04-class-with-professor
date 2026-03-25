@@ -21,6 +21,7 @@ describe(" answer question use case", () => {
             questionId: "1",
             authorId: "1",
             content: "content",
+            attachmentsIds: ["1", "2"],
         });
         expect(result).toBeTruthy();
         expect(result.id.toString()).toEqual(expect.any(String));

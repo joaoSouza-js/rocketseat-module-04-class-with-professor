@@ -7,19 +7,18 @@ export interface AnswerAttachmentProps extends AttachmentProps {
 
 type createAnswerAttachmentProps = Pick<
     AnswerAttachmentProps,
-    "answerId" | "title" | "link"
+    "answerId"
 >;
 
 export class AnswerAttachment extends Attachment<AnswerAttachmentProps> {
 
     static create(input: createAnswerAttachmentProps): AnswerAttachment {
-        const { answerId, link, title } = input;
+        const { answerId } = input;
 
         return new AnswerAttachment({
             answerId,
             createdAt: new Date(),
-            link: link,
-            title: title,
+
         });
     }
 
