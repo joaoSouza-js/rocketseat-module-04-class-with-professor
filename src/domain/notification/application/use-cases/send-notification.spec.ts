@@ -22,6 +22,7 @@ describe("send notification use case", () => {
 
         const foundedNotification = await notificationRepository.findById(response.notification.id)
         expect(foundedNotification).toBeTruthy()
+        expect(foundedNotification?.id).toEqual(response.notification.id)
 
 
     })

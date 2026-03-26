@@ -21,7 +21,8 @@ describe("read notification use case", () => {
         })
 
         const foundedNotification = await notificationRepository.findById(response.notification.id)
-        expect(foundedNotification?.readAt).toBeTruthy()
+        expect(foundedNotification?.id).toEqual(notification.id)
+        expect(foundedNotification?.readAt).toEqual(expect.any(Date))
 
 
     })
