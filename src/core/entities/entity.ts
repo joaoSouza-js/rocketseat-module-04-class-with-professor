@@ -10,6 +10,11 @@ export abstract class Entity<T> {
         this.props = props
     }
 
+    public equals(entity?: Entity<T>): boolean {
+        if (entity === this) return true
+        if (entity?._id.equals(this._id)) return true
+        return false
+    }
 
 
     get id() { return this._id }

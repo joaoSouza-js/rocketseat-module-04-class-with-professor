@@ -1,4 +1,5 @@
 import type { UniqueEntityId } from "@/core/entities/unique-entity-id";
+import { DomainEvents } from "@/domain/events/domain-events";
 import type { AnswerRepository } from "@/domain/forum/application/repositories/answer-repository";
 import type { Answer } from "@/domain/forum/enterprise/entities/answer";
 
@@ -10,6 +11,8 @@ export class AnswerRepositoryInMemory implements AnswerRepository {
     update(answer: Answer): Promise<void> {
         const index = this.answers.findIndex((currentAnswer) => currentAnswer.id.equals(answer.id));
         this.answers[index] = answer;
+        DomainEvents.dispatchEventsForAggregate(answer.id);
+
         return Promise.resolve();
     }
     delete(answerId: UniqueEntityId): Promise<null> {
@@ -24,6 +27,7 @@ export class AnswerRepositoryInMemory implements AnswerRepository {
 
     save(answer: Answer): Promise<void> {
         this.answers.push(answer);
+        DomainEvents.dispatchEventsForAggregate(answer.id);
         return Promise.resolve();
     }
 }
